@@ -3,7 +3,7 @@ import json, os, re, urllib.request
 
 USUARIO = "brunoportob"
 FUNDO, BORDA, TEXTO, APAGADO = "#0a0a0a", "#262626", "#f5f5f5", "#8f8f8f"
-NIVEIS = ["#161616", "#3d3d3d", "#6e6e6e", "#a8a8a8", "#f5f5f5"]
+NIVEIS = ["#1c2128", "#3d3d3d", "#6e6e6e", "#a8a8a8", "#f5f5f5"]
 FONTE = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
 
 
@@ -20,8 +20,20 @@ def texto(x, y, conteudo, tamanho=13, cor=APAGADO, extra=""):
 
 
 def cartao(altura, corpo):
+    """Sem fundo: só uma linha no topo separando a seção."""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="840" height="{altura}" viewBox="0 0 840 {altura}">'
-            f'<rect x="0.5" y="0.5" width="839" height="{altura - 1}" rx="10" fill="{FUNDO}" stroke="{BORDA}"/>{corpo}</svg>')
+            f'<line x1="0" y1="0.5" x2="840" y2="0.5" stroke="{BORDA}"/>{corpo}</svg>')
+
+
+# cores da versão para o tema claro do GitHub
+CLARO = {"#f5f5f5":"#1f2328","#8f8f8f":"#59636e","#111111":"none","#262626":"#d1d9e0","#0a0a0a":"#ffffff","#3a3a3a":"#d1d9e0","#1c2128":"#ebedf0","#161616":"#ebedf0","#3d3d3d":"#c6cbd1","#6e6e6e":"#8c959f","#a8a8a8":"#59636e"}
+
+
+def salvar(nome, svg):
+    claro = re.sub(r"#[0-9a-f]{6}", lambda m: CLARO.get(m[0], m[0]), svg)
+    for arquivo, conteudo in ((f"{nome}.svg", svg), (f"{nome}-claro.svg", claro)):
+        with open(arquivo, "w", encoding="utf-8") as f:
+            f.write(conteudo)
 
 
 def svg_atividade(dias, total):
@@ -78,5 +90,5 @@ def ler_linguagens():
 if __name__ == "__main__":
     atividade = svg_atividade(*ler_contribuicoes())
     linguagens = svg_linguagens(ler_linguagens())
-    open("atividade.svg", "w").write(atividade)
-    open("linguagens.svg", "w").write(linguagens)
+    salvar("atividade", atividade)
+    salvar("linguagens", linguagens)
