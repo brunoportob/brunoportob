@@ -11,9 +11,13 @@
 
 <picture><source media="(prefers-color-scheme: light)" srcset="ia-claro.svg"><img src="ia.svg" alt="Inteligência artificial: Claude, Claude Code e MCP" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: light)" srcset="front-claro.svg"><img src="front.svg" alt="Web e mobile: TypeScript, JavaScript, React, Next.js, Expo e Tailwind" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="front-claro.svg"><img src="front.svg" alt="Web e mobile: HTML5, CSS, JavaScript, TypeScript, React, React Native, Next.js, Expo e Tailwind" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: light)" srcset="back-claro.svg"><img src="back.svg" alt="Backend, dados e deploy: Node.js, PostgreSQL, Supabase, Vercel e Git" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="back-claro.svg"><img src="back.svg" alt="Backend, dados e deploy: Node.js, Python, C#, PostgreSQL, Supabase, Vercel e Git" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: light)" srcset="microsoft-claro.svg"><img src="microsoft.svg" alt="Microsoft e automação: Power Apps, Power Automate, SharePoint e Microsoft 365" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: light)" srcset="infra-claro.svg"><img src="infra.svg" alt="Infraestrutura e redes: Azure, Active Directory e pfSense" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: light)" srcset="atividade-claro.svg"><img src="atividade.svg" alt="Atividade de commits no último ano" width="100%"></picture>
 
